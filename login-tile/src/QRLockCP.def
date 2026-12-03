@@ -1,0 +1,4 @@
+LIBRARY QRLockCP
+EXPORTS
+    DllCanUnloadNow PRIVATE
+    DllGetClassObject PRIVATE

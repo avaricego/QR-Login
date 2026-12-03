@@ -1,0 +1,14 @@
+# build output
+out/
+bin/
+obj/
+*.dll
+*.exe
+*.apk
+*.idsig
+# signing keys - never commit
+*.jks
+*.keystore
+*.pass
+# sounds (use your own startup.wav / shutdown.wav)
+*.wav

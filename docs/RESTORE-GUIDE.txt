@@ -1,0 +1,74 @@
+=====================================================================
+ QR LOGIN - RESTORE GUIDE  (kunan mo ng picture gamit ang phone mo!)
+=====================================================================
+
+Kapag may problema sa login screen, subukan isa-isa, mula Level 1.
+
+
+LEVEL 1 - Gumagana pa ang login screen
+---------------------------------------
+Hindi tumatanggap ang QR, o may error message:
+
+  1. Sa login screen, i-click ang NORMAL mong account tile
+     (laging nandiyan ito; kung wala sa harap, tingnan sa kaliwang ibaba).
+  2. Mag-sign in gamit ang Windows password mo.
+  3. Buksan ang QRLoginSetup.exe at i-click ang "Uninstall"
+     (o "Install / Update" ulit kung napalitan mo ang Windows password).
+
+
+LEVEL 2 - Hindi lumalabas ang password tile / sira ang login screen
+---------------------------------------------------------------------
+Gamitin ang SAFE MODE. Hindi tumatakbo ang QR Login sa Safe Mode.
+
+  1. Sa login screen: pindutin nang matagal ang SHIFT, tapos
+     i-click ang Power button (kanang ibaba) -> Restart.
+  2. Troubleshoot -> Advanced options -> Startup Settings -> Restart
+  3. Pindutin ang 4 (Enable Safe Mode).
+  4. Mag-sign in gamit ang Windows password.
+  5. Buksan ang QRLoginSetup.exe -> "Uninstall", tapos i-restart.
+
+
+LEVEL 3 - Hindi talaga bumubukas ang login screen
+---------------------------------------------------
+(itim na screen, paulit-ulit na restart, o walang Power button)
+
+  1. Pumunta sa Windows Recovery:
+     - SHIFT + Restart (tulad ng Level 2), o
+     - kung walang makita: i-on ang PC, at pag lumabas ang Windows logo,
+       pindutin nang matagal ang power button para mamatay.
+       Ulitin 3 beses -> lalabas ang "Automatic Repair" -> Advanced options.
+  2. Troubleshoot -> Advanced options -> Command Prompt
+  3. I-type ito at Enter:
+
+        C:\QRLogin-RESTORE.cmd
+
+     Kung "not recognized", subukan:
+
+        D:\QRLogin-RESTORE.cmd
+
+  4. Dapat lumabas: "QR Login is now OFF".
+     Isara ang window -> Continue (start Windows).
+  5. Mag-sign in gamit ang password, tapos QRLoginSetup.exe -> Uninstall.
+
+  Kung wala ang restore file, i-type ito nang manu-mano
+  (palitan ang C: ng D: kung kailangan):
+
+     ren "C:\Program Files\QRLock\QRLockCP.dll" QRLockCP.dll.disabled
+
+
+PAALALA
+-------
+- Nawala ang phone? Mag-sign in gamit ang password, buksan ang
+  QRLoginSetup.exe, i-click ang "Phones & history", piliin ang phone
+  at i-click ang "Remove this phone". Ligtas pa rin kahit
+  may nakapulot: kailangan pa rin ng fingerprint MO para mag-sign in.
+- Ayaw gumana ng fingerprint app? Gamitin lang ang password tile.
+- Kapag pinalitan mo ang Windows password, patakbuhin ulit ang
+  QRLoginSetup.exe -> "Install / Update" at ilagay ang bagong password.
+- Ang Windows password mo ay naka-save sa protected Windows secret (LSA),
+  na system lang ang nakakabasa. Uninstall = buburahin ito.
+
+- "The TPM could not unlock the saved password"? Nangyayari ito kapag
+  na-clear o na-reset ang TPM (minsan pagkatapos ng BIOS update).
+  Mag-sign in gamit ang password, buksan ang QRLoginSetup.exe at
+  i-click ulit ang "Install / Update". Gagawa ito ng bagong TPM key.
